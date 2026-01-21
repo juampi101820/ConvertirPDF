@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convertidor Extracto Bancario PDF a Excel</title>
+    
+    <!-- Librerías externas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    
+    <!-- Estilos propios -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📊 Convertidor de Extracto Bancario</h1>
+        <p class="subtitle">PDF Bancoomeva → Excel con múltiples hojas por página</p>
+
+        <div class="upload-zone" id="uploadZone">
+            <div class="upload-icon">📄</div>
+            <p class="upload-text">Arrastra tu archivo PDF aquí o <span>haz clic para seleccionar</span></p>
+            <input type="file" id="fileInput" accept=".pdf">
+        </div>
+
+        <div class="file-info" id="fileInfo">
+            <span class="file-name" id="fileName"></span>
+            <span id="fileSize"></span>
+        </div>
+
+        <div class="options">
+            <div class="option-row">
+                <span class="option-label">Crear una hoja por cada página del PDF</span>
+                <label class="toggle">
+                    <input type="checkbox" id="sheetPerPage" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+            <div class="option-row">
+                <span class="option-label">Incluir tabla de resumen al final</span>
+                <label class="toggle">
+                    <input type="checkbox" id="includeSummary" checked>
+                    <span class="toggle-slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-bar" id="progressBar">0%</div>
+        </div>
+
+        <div class="status" id="status"></div>
+
+        <div class="stats" id="stats" style="display: none;">
+            <div class="stat-card">
+                <div class="stat-value" id="totalPages">0</div>
+                <div class="stat-label">Páginas procesadas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalTransactions">0</div>
+                <div class="stat-label">Transacciones</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalSheets">0</div>
+                <div class="stat-label">Hojas creadas</div>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button class="btn btn-primary" id="convertBtn" disabled>Convertir a Excel</button>
+        </div>
+
+        <div class="log-container" id="logContainer"></div>
+
+        <!-- Footer con créditos -->
+        <div class="footer">
+            <p>BY <span class="author">Ing. Juan Pablo Marin</span> - <span class="year">@2026</span></p>
+        </div>
+    </div>
+
+    <!-- Script propio -->
+    <script src="app.js"></script>
+</body>
+</html>
